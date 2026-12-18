@@ -164,3 +164,56 @@ footer{background:#060B1E}
   .brand .wordmark{font-size:17px}
   .ridge-sec .elev{font-size:120px;top:60px}
 }
+
+/* v5 (2026-12-18 검수): 제목 글꼴을 리디바탕으로 바꿔 다른 교회 페이지(Maru)와 구별. 맺음의 '기념책' 모티프에 맞춘 책 본문용 바탕체 */
+@font-face{font-family:"RIDIBatang";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff) format("woff")}
+:root{--serif:"RIDIBatang","Noto Serif KR",serif}
+.hill-hero h1{letter-spacing:-.035em}
+.h2{letter-spacing:-.03em}
+
+/* 첫 화면 kicker: 한 덩어리로 줄바꿈 */
+.hill-hero .kicker > span{display:block}
+
+/* 강습회 사진 2장 */
+.mosaic{grid-template-columns:1.5fr 1fr}
+.mosaic .m1{grid-row:auto}
+.mosaic .m2 img{aspect-ratio:3/2}
+
+/* 사진 없는 목회자 카드: 빈 액자를 의도된 표식으로 */
+.card .ph .ph-empty.mono{background:linear-gradient(180deg,#1B2A6B,#0B1430);flex-direction:column;gap:6px}
+.card .ph .ph-empty.mono b{font-family:var(--serif);font-weight:400;font-size:52px;color:#E2C27F;letter-spacing:-.02em}
+.card .ph .ph-empty.mono i{font-style:normal;font-size:13px;letter-spacing:.18em;color:#A7AEC2}
+
+/* 최소 글자 12px */
+.hill-hero .credit,.step .frame .cap{font-size:12px}
+.alt{font-size:12px}
+@media (max-width:760px){
+  .hero .kicker,.hill-hero .kicker{font-size:12px;letter-spacing:.06em}
+  .mosaic{grid-template-columns:1fr}
+}
+.mosaic{grid-template-columns:minmax(0,600px) 1fr}
+.scroll{font-size:12px}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr}}
+
+/* v6 · 2차: 사람들 장 중심 이동(현 담임 우선, 역대 목회자 목록) */
+.people .shep{grid-template-columns:repeat(2,1fr)}
+.people .card.wide{grid-column:span 2}
+.pastors{list-style:none;margin-top:44px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr 1.2fr .8fr}
+.pastors li{padding:18px 18px 6px 0;border-right:1px solid var(--line);font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.pastors li+li{padding-left:18px}
+.pastors li:last-child{border-right:0}
+.pastors b{display:block;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--seal);margin-bottom:4px;letter-spacing:.04em}
+.pastors li.now span{color:var(--ink);font-weight:600}
+.epi .epi-src{display:block;margin-top:12px;font-size:13px;letter-spacing:.02em;opacity:.62;font-family:var(--sans)}
+@media (max-width:860px){
+  .people .shep{grid-template-columns:1fr}
+  .people .card.wide{grid-column:auto}
+  .pastors{grid-template-columns:1fr}
+  .pastors li,.pastors li+li{padding:14px 0 10px;border-right:0;border-bottom:1px solid var(--line)}
+}
+/* v7 · 2차: 원신흥동 항공 사진 */
+.route-hill .aerial{margin:56px 0 0}
+.route-hill .aerial img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 45%;display:block}
+.route-hill .aerial figcaption{font-size:13px;color:rgba(238,240,244,.62);margin-top:12px;line-height:1.6}
+.route-hill .aerial figcaption b{color:#E2C27F;font-weight:500;margin-right:10px}
+@media (max-width:860px){.route-hill .aerial{margin-top:36px}.route-hill .aerial img{aspect-ratio:4/3}}

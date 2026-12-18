@@ -88,7 +88,9 @@
   if (dd) {
     const target = new Date('2027-01-05T00:00:00+09:00').getTime();
     const days = Math.ceil((target - Date.now()) / 86400000);
+    const sm = dd.querySelector('small');
     dd.firstChild.nodeValue = days > 0 ? days : (days === 0 ? 'D-Day' : '80');
+    if (sm) sm.textContent = days > 0 ? '일' : (days === 0 ? '' : '주년');
     const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '창립 80주년을 맞았습니다';
   }
 })();
