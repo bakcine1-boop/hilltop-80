@@ -1,0 +1,166 @@
+/* 힐탑교회 창립 80주년 헌정 페이지 (시안) · 교회별 디자인
+   모티프 1. 언덕(Hilltop): 등고선, 고도표, 계단처럼 오르는 연대기
+   모티프 2. 언덕 위 등불: 교회 선화의 종탑 끝에 켜진 금빛 불, 네이비 밤하늘 (교회 로고 남색)
+   모티프 3. 찬양의 전통: 1953 특별 찬양, 1954 오라토리오, 할렐루야 찬양대 (오선 장식) */
+:root{
+  --hanji:#F0F1EE; --hanji-2:#E5E8EA; --hanji-3:#D4D9DF;
+  --ink:#0E1630; --ink-2:#2C3550; --muted:#5B6278; --faint:#959BAB;
+  --night:#0B1430; --night-2:#111C3E; --on-night:#EEF0F4; --on-night-2:#A7AEC2;
+  --brass:#946A1F; --brass-2:#E2C27F; --seal:#1B2A6B; --navy:#1B2A6B;
+  --line:rgba(14,22,48,.14); --line-n:rgba(238,240,244,.15);
+}
+body::before{opacity:.18}
+.nav.solid{background:rgba(240,241,238,.92)}
+.nav.dark{background:rgba(11,20,48,.86)}
+.progress{background:var(--brass-2)}
+.brand{gap:10px}
+.brand .mark{width:30px;height:30px;display:inline-block}
+.brand .mark svg{width:100%;height:100%}
+.brand .mark .lit{fill:var(--brass-2)}
+.nav.solid .brand .mark .lit{fill:var(--brass)}
+.brand .wordmark{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.04em;white-space:nowrap}
+.brand .wordmark em{font-style:normal;font-weight:400;opacity:.7;margin-left:8px;font-size:.82em}
+.nw{white-space:nowrap}
+
+/* HERO : 밤 언덕 + 선화 + 등불 */
+.hill-hero{background:radial-gradient(120% 90% at 78% 20%,#18285C 0%,#0E1A3E 45%,#080F26 100%)}
+.hill-hero::after{background:linear-gradient(90deg,rgba(8,15,38,.78) 0%,rgba(8,15,38,.35) 42%,rgba(8,15,38,0) 64%),linear-gradient(180deg,rgba(8,15,38,.0) 60%,rgba(8,15,38,.7) 100%)}
+.hill-hero .sky{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hillset{position:absolute;top:clamp(78px,11vh,112px);right:max(3vw,36px);width:min(36vw,540px)}
+.hillset .bldg{position:relative;width:100%;opacity:.94;z-index:1}
+.hillset .contours{position:absolute;left:-300%;width:420%;top:calc(100% - 26px);height:clamp(260px,46vh,440px);overflow:visible}
+.hillset .glow{position:absolute;left:49%;top:4%;width:440px;height:440px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(226,194,127,.55) 0%,rgba(226,194,127,.16) 30%,rgba(226,194,127,0) 66%);animation:lamp 6s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.85}50%{opacity:1}}
+.hill-hero .kicker{color:var(--brass-2)}
+.hill-hero h1{font-weight:300;font-size:clamp(40px,5.4vw,84px)}
+.hill-hero .credit{position:absolute;right:var(--gut);bottom:14px;top:auto;font-size:11px;color:rgba(238,240,244,.45)}
+.alt{position:absolute;left:var(--gut);top:120px;display:flex;flex-direction:column;gap:10px;font-size:11.5px;letter-spacing:.18em;color:rgba(226,194,127,.75);z-index:1}
+.alt span{display:flex;align-items:center;gap:10px}
+.alt span::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
+.alt span:nth-child(2){padding-left:14px}.alt span:nth-child(3){padding-left:28px;color:#E2C27F}
+
+/* 여는 말 */
+.prologue .portrait img{filter:none;aspect-ratio:4/5}
+.prologue blockquote{font-size:clamp(24px,2.7vw,36px)}
+
+/* 언덕을 오른 80년 : 계단 연대기 */
+.ridge-sec{overflow:hidden;background:linear-gradient(180deg,var(--hanji) 0%,var(--hanji-2) 100%)}
+.ridge-sec .elev{position:absolute;right:calc(var(--gut) - 10px);top:clamp(80px,10vw,130px);font-family:var(--serif);font-size:clamp(120px,18vw,260px);line-height:1;color:var(--navy);opacity:.06;letter-spacing:-.04em;pointer-events:none}
+.ridge{list-style:none;margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:end;position:relative}
+.ridge::before{content:"";position:absolute;left:0;right:0;bottom:-26px;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231B2A6B' stroke-opacity='.18'%3E%3Cpath d='M0 118 C300 110 700 60 1200 6'/%3E%3Cpath d='M0 118 C320 112 720 74 1200 30'/%3E%3Cpath d='M0 118 C340 114 740 88 1200 54'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.step{position:relative;padding-top:18px;border-top:1px solid var(--navy)}
+.step:nth-child(1){margin-bottom:0}
+.step:nth-child(2){margin-bottom:40px}
+.step:nth-child(3){margin-bottom:80px}
+.step:nth-child(4){margin-bottom:120px}
+.step::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.step.top::before{background:#E2C27F;box-shadow:0 0 0 6px rgba(226,194,127,.25)}
+.step .frame{position:relative;aspect-ratio:3/2;margin-bottom:20px;background:var(--hanji-3);overflow:hidden}
+.step .frame img{width:100%;height:100%;object-fit:cover}
+.step .frame .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:11px;color:rgba(255,255,255,.85);background:linear-gradient(0deg,rgba(11,20,48,.75),rgba(11,20,48,0))}
+.step .frame.empty{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(27,42,107,.045) 10px 11px),#E9ECEE;border:1px dashed rgba(27,42,107,.35);display:flex;align-items:center;justify-content:center;text-align:center}
+.step .frame.empty span{font-size:12px;color:var(--muted);line-height:1.6;padding:0 14px}
+.step .frame.empty b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--navy);margin:4px 0}
+.step .yr{font-size:clamp(40px,4.2vw,60px);line-height:1;color:var(--navy);letter-spacing:-.03em}
+.step h3{font-family:var(--serif);font-weight:600;font-size:21px;margin:10px 0 10px}
+.step p{font-size:14.5px;color:var(--ink-2);line-height:1.72}
+.step .facts{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:13px;color:var(--muted)}
+.step .facts b{font-family:var(--serif);color:var(--brass);margin-right:8px;font-weight:600}
+
+/* 세 자리 : 고도표 */
+.route-hill{background:var(--night)}
+.profile{margin-top:48px;border-top:1px solid var(--line-n);border-bottom:1px solid var(--line-n);padding:18px 0}
+.profile svg{width:100%;height:auto;display:block}
+.three{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.three li b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:#E2C27F;margin-bottom:8px}
+.three li span{font-size:14.5px;color:var(--on-night-2);line-height:1.72}
+
+/* 찬양 : 오선 */
+.choir{overflow:hidden;isolation:isolate;background:#0A1129}
+.choir .bgimg{position:absolute;inset:0;z-index:-2}
+.choir .bgimg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:grayscale(1) blur(2px) brightness(.32) contrast(1.1)}
+.choir::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,17,41,.92) 0%,rgba(10,17,41,.55) 50%,rgba(10,17,41,.94) 100%)}
+.choir .staff{position:absolute;left:0;right:0;top:clamp(60px,8vw,110px);height:44px;background:repeating-linear-gradient(180deg,rgba(226,194,127,.22) 0 1px,transparent 1px 11px);pointer-events:none}
+.score{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-left:1px solid rgba(226,194,127,.35)}
+.bar{padding:6px 28px 10px;border-right:1px solid rgba(226,194,127,.35)}
+.bar .n{font-size:clamp(44px,5vw,70px);line-height:1;color:#E2C27F;letter-spacing:-.03em;font-weight:300}
+.bar h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:16px 0 8px}
+.bar p{font-size:14.5px;color:var(--on-night-2);line-height:1.72}
+
+/* 다음세대 */
+.school .stats{border-top-color:var(--navy)}
+.stat .n sup{color:var(--brass)}
+.mosaic{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:56px}
+.mosaic figure{margin:0}
+.mosaic{align-items:start}
+.mosaic img{width:100%;height:auto;object-fit:cover}
+.mosaic .m1{grid-row:span 2}
+.mosaic .m1 img{aspect-ratio:3/2}
+.mosaic .m2 img,.mosaic .m3 img{aspect-ratio:2.17/1}
+.mosaic figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+.school .lay{background:var(--navy);margin-top:44px}
+.school .lay .k{color:#E2C27F}
+
+/* 사람들 */
+.card{background:#F8F9F8}
+.card .ph img{filter:grayscale(.35) contrast(1.02)}
+.card.wide .ph img{filter:none}
+.card .era{color:var(--brass)}
+.lineage span+span::before{content:"·";margin:0 12px}
+.people{background:var(--hanji)}
+
+/* 2026 */
+.y120{background:var(--hanji-2)}
+.ev .dt{color:var(--navy)}
+
+/* 영상 */
+#media{background:var(--night)}
+.vids.three-up{grid-template-columns:repeat(3,1fr);margin-top:28px}
+
+/* 80주년까지 */
+.next{background:var(--hanji)}
+.count .dd{color:var(--navy)}
+.plan li b{color:var(--navy)}
+
+/* 맺음 : 언덕 위 등불 */
+.hill-epi{background:radial-gradient(100% 80% at 50% 30%,#15245A 0%,#0B1430 55%,#060B1E 100%);text-align:center;min-height:auto;display:block;padding:clamp(120px,15vw,190px) 0}
+.hill-epi::after{display:none}
+.hill-epi .sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hill-epi .bldg{position:absolute;left:50%;bottom:-4%;width:min(80vw,900px);transform:translateX(-50%);opacity:.12}
+.hill-epi .glow2{position:absolute;left:50%;top:38%;width:560px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(226,194,127,.22),rgba(226,194,127,0) 62%)}
+.hill-epi h2{font-weight:300}
+.hill-epi p{margin:26px auto 0;max-width:34em;color:var(--on-night-2)}
+.hill-epi p.rv.d1{font-family:var(--serif);color:var(--on-night);font-size:clamp(17px,1.6vw,20px);line-height:1.8}
+.hill-epi .sig{color:#E2C27F;letter-spacing:.24em;font-size:12.5px;margin-top:44px}
+footer{background:#060B1E}
+.draft-note{border-color:rgba(226,194,127,.4);color:#D9C9A3}
+
+@media (max-width:1080px){
+  .ridge{grid-template-columns:repeat(2,1fr);row-gap:56px}
+  .step:nth-child(n){margin-bottom:0}
+  .ridge::before{display:none}
+  .score{grid-template-columns:1fr;border-left:0}
+  .bar{border-right:0;border-top:1px solid rgba(226,194,127,.35);padding:22px 0 10px}
+  .alt{display:none}
+}
+@media (max-width:760px){
+  .hill-hero{justify-content:flex-end}
+  .hillset{width:86vw;right:-4vw;top:84px;opacity:.6}
+  .hillset .glow{width:280px;height:280px}
+  .hillset .contours{height:40vh}
+  .hill-hero::after{background:linear-gradient(180deg,rgba(8,15,38,.1) 0%,rgba(8,15,38,.35) 38%,rgba(8,15,38,.92) 70%)}
+  .hill-hero h1{font-size:clamp(34px,9.6vw,44px)}
+  .ridge{grid-template-columns:1fr;row-gap:44px}
+  .three{grid-template-columns:1fr;gap:22px}
+  .mosaic{grid-template-columns:1fr}
+  .mosaic .m1{grid-row:auto}
+  .vids.three-up{grid-template-columns:1fr}
+  .profile{display:none}
+  .three{position:relative;padding-left:26px;margin-top:40px}
+  .three::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,rgba(226,194,127,.3),#E2C27F)}
+  .three li{position:relative}
+  .three li::before{content:"";position:absolute;left:-26px;top:9px;width:11px;height:11px;border-radius:50%;background:#E2C27F}
+  .three li:last-child::before{box-shadow:0 0 0 6px rgba(226,194,127,.25)}
+  .brand .wordmark{font-size:17px}
+  .ridge-sec .elev{font-size:120px;top:60px}
+}
