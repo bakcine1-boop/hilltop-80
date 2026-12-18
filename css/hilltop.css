@@ -217,3 +217,77 @@ footer{background:#060B1E}
 .route-hill .aerial figcaption{font-size:13px;color:rgba(238,240,244,.62);margin-top:12px;line-height:1.6}
 .route-hill .aerial figcaption b{color:#E2C27F;font-weight:500;margin-right:10px}
 @media (max-width:860px){.route-hill .aerial{margin-top:36px}.route-hill .aerial img{aspect-ratio:4/3}}
+
+/* v8 · 3차 보강: 언덕 연혁 details, 이사 장, 찬양 줄, 영상관, 퀴즈 */
+.step details.more{margin-top:14px;border-top:1px solid var(--line)}
+.step details.more summary{list-style:none;cursor:pointer;padding:10px 0;font-size:13px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between}
+.step details.more summary::-webkit-details-marker{display:none}
+.step details.more summary::after{content:"+";font-weight:400;color:var(--brass)}
+.step details.more[open] summary::after{content:"−"}
+.step details.more ul{list-style:none;padding:0 0 6px;display:grid;gap:6px}
+.step details.more li{font-size:13px;line-height:1.6;color:var(--ink-2);display:grid;grid-template-columns:82px 1fr;gap:8px}
+.step details.more li b{font-family:var(--serif);font-weight:600;color:var(--brass)}
+.move{background:var(--hanji-2)}
+.mv-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.mv-head .lead{margin:0}
+.mv-track{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;padding-top:22px;border-top:1px solid var(--navy)}
+.mv-track li{position:relative}
+.mv-track li::before{content:"";position:absolute;left:0;top:-27px;width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.mv-track li:last-child::before{background:#E2C27F;box-shadow:0 0 0 5px rgba(226,194,127,.28)}
+.mv-track figure{aspect-ratio:4/3;overflow:hidden;background:var(--hanji-3)}
+.mv-track img{width:100%;height:100%;object-fit:cover}
+.mv-track .d{font-family:var(--serif);font-size:14px;color:var(--brass);margin-top:14px}
+.mv-track h3{font-family:var(--serif);font-weight:600;font-size:18px;margin:4px 0 6px}
+.mv-track li p:last-child{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.mv-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.mv-pair img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.mv-pair figcaption{font-size:13.5px;line-height:1.65;color:var(--ink-2);margin-top:12px}
+.mv-pair figcaption b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--navy);margin-bottom:2px}
+.ch-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:48px;align-items:start}
+.ch-row img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.85)}
+.ch-row figcaption{font-size:12.5px;color:var(--on-night-2);margin-top:10px}
+.ch-note{border-top:1px solid rgba(226,194,127,.45);padding-top:16px}
+.ch-note .n{font-size:44px;line-height:1;color:#E2C27F}
+.ch-note h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:10px 0 8px;color:var(--on-night)}
+.ch-note p:last-child{font-size:14px;line-height:1.7;color:var(--on-night-2)}
+#media .vh{margin-top:64px;font-size:13px;letter-spacing:.16em;color:#E2C27F}
+.vids.four-up{grid-template-columns:repeat(4,1fr);margin-top:18px;gap:22px}
+.vids.four-up .vmeta b{font-size:14.5px}
+.v-wait{margin-top:40px;padding:26px 28px;border:1px solid rgba(226,194,127,.35);background:linear-gradient(90deg,rgba(226,194,127,.08),rgba(226,194,127,0))}
+.v-wait .k{font-size:12.5px;letter-spacing:.16em;color:#E2C27F;margin-bottom:6px}
+.v-wait p:last-child{font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--on-night)}
+.kids{background:var(--hanji)}
+.kd-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+.kd-note{font-size:13.5px;color:var(--muted);margin-top:18px;padding-left:14px;border-left:2px solid var(--brass)}
+.quiz{background:var(--night);color:var(--on-night);padding:clamp(26px,3vw,40px);padding-top:clamp(56px,6vw,80px);min-height:380px;display:flex;flex-direction:column;position:relative;overflow:hidden;clip-path:polygon(0 18%,22% 6%,50% 0,78% 6%,100% 18%,100% 100%,0 100%)}
+.qz-top{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.12em;color:#E2C27F}
+.qz-q{font-family:var(--serif);font-size:clamp(20px,1.8vw,24px);line-height:1.5;margin:18px 0 20px;color:#F2F3F6}
+.qz-opts{display:grid;gap:10px}
+.qz-opts button{font:inherit;font-size:15px;text-align:left;padding:13px 16px;border:1px solid var(--line-n);background:transparent;color:var(--on-night);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-opts button:hover:not(:disabled){border-color:#E2C27F}
+.qz-opts button.ok{border-color:#E2C27F;background:rgba(226,194,127,.18)}
+.qz-opts button.no{border-color:#8E6A6A;background:rgba(142,90,90,.22)}
+.qz-opts button:disabled{cursor:default}
+.qz-fb{font-size:14.5px;line-height:1.7;color:var(--on-night-2);margin-top:16px;min-height:1.7em}
+.qz-next{align-self:flex-start;margin-top:auto;font:inherit;font-size:14px;padding:11px 18px;background:#E2C27F;color:var(--night);border:0;cursor:pointer;font-weight:600}
+@media (max-width:1080px){
+  .mv-track{grid-template-columns:repeat(3,1fr);row-gap:40px}
+  .vids.four-up{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .mv-head,.mv-pair,.ch-row,.kd-grid{grid-template-columns:1fr}
+  .mv-track{grid-template-columns:1fr 1fr;gap:26px 14px;border-top:0;padding-top:0}
+  .mv-track li::before{display:none}
+  .mv-track h3{font-size:16px}
+  .vids.four-up{grid-template-columns:1fr}
+  .quiz{min-height:440px}
+  .step details.more li{grid-template-columns:70px 1fr}
+}
+.mv-pair{max-width:1040px}
+.album{margin-top:64px;border-top:1px solid var(--line);padding-top:22px}
+.al-h{font-size:12.5px;letter-spacing:.16em;color:var(--brass)}
+.al-grid{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:16px}
+.al-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.9)}
+.al-grid span{display:block;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+@media (max-width:1080px){.al-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.al-grid{grid-template-columns:1fr 1fr}}
