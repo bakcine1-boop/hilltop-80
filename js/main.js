@@ -83,47 +83,51 @@
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
-  const qz = $('#quiz');
-  if (qz) {
-    const Q = [
-      ['1947년 1월 5일, 힐탑교회가 첫 예배를 드린 곳은 어디일까요?', ['가장동 예배당', '대흥동 한 권사의 집', '미군 병원 교회'], 1, '대흥동 한 권사의 집이었습니다. 교회는 이날을 창립일로 기억합니다.'],
-      ['1954년, 교회 성가대가 시민들을 위로한 공연은?', ['대전 오라토리오 합창단 공연', '성탄 칸타타 방송', '찬양 경연대회'], 0, '전쟁이 끝난 이듬해, ‘대전 오라토리오 합창단’ 공연으로 시민들을 위로했다고 교회는 전합니다.'],
-      ['2013년 기공예배 현장 간판에 적힌 교회 이름은?', ['힐탑교회', '가장동교회', '대전중앙감리교회'], 2, '‘대전중앙감리교회 신축공사’ 간판이었습니다. 지금은 힐탑교회라는 이름을 씁니다.'],
-      ['2014년 12월 14일 저녁, 가장동 예배당에서 드린 예배는?', ['마지막 예배', '기공예배', '입당감사예배'], 0, '그날 아침은 새 성전에서, 저녁은 가장동 예배당에서 마지막으로 모였습니다.'],
-      ['해마다 6월, 전국의 교회학교 선생님들이 힐탑교회를 찾는 까닭은?', ['체육대회', '성경학교 강습회', '성가 경연대회'], 1, '감리교 성경학교 강습회입니다. 2026년 제12회에는 97개 교회 837명이 모였습니다.']
-    ];
-    let i = 0, score = 0, done = false;
-    const qEl = $('.qz-q', qz), oEl = $('.qz-opts', qz), fb = $('.qz-fb', qz), nx = $('.qz-next', qz), n = $('.qz-n', qz);
-    const show = () => {
-      const [qq, opts] = Q[i];
-      n.textContent = `${i + 1} / ${Q.length}`; qEl.textContent = qq; fb.textContent = ''; nx.hidden = true; oEl.innerHTML = '';
-      opts.forEach((o, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.addEventListener('click', () => pick(k, b)); oEl.appendChild(b); });
+  /* 옛 사진첩 순서 놓기 */
+  const od = $('#album');
+  if (od) {
+    const grid = $('.od-grid', od), fb = $('.od-fb', od);
+    const items = $$('.od-grid li', od);
+    let next = 0;
+    const msgs = ['처음 찍은 사진을 골라 보세요.', '좋습니다. 그다음 사진은?'];
+    const shuffle = () => {
+      const arr = items.slice();
+      for (let k = arr.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [arr[k], arr[r]] = [arr[r], arr[k]]; }
+      if (arr.every((li, k) => li === items[k])) arr.push(arr.shift());
+      arr.forEach(li => grid.appendChild(li));
     };
-    const pick = (k, btn) => {
-      const ans = Q[i][2];
-      $$('button', oEl).forEach((b, x) => { b.disabled = true; if (x === ans) b.classList.add('ok'); });
-      if (k === ans) score++; else btn.classList.add('no');
-      fb.textContent = (k === ans ? '맞았습니다. ' : '아쉽습니다. ') + Q[i][3];
-      nx.textContent = i < Q.length - 1 ? '다음 문제' : '결과 보기'; nx.hidden = false;
+    const reset = () => {
+      next = 0; od.classList.remove('revealed');
+      $$('button', grid).forEach(b => { b.classList.remove('done', 'miss'); $('.od-n', b).textContent = ''; b.disabled = false; });
+      shuffle(); fb.textContent = msgs[0];
     };
-    nx.addEventListener('click', () => {
-      if (done) { done = false; i = 0; score = 0; show(); return; }
-      if (i < Q.length - 1) { i++; show(); return; }
-      done = true;
-      n.textContent = '끝'; qEl.textContent = `다섯 문제 가운데 ${score}문제를 맞혔습니다.`; oEl.innerHTML = '';
-      fb.textContent = '대흥동의 작은 집에서 언덕 위까지, 여든 해의 이야기를 함께 기억해 주세요.'; nx.textContent = '처음부터 다시'; nx.hidden = false;
+    $$('button', grid).forEach(b => b.addEventListener('click', () => {
+      if (b.classList.contains('done')) return;
+      const i = +b.dataset.i;
+      if (i === next) {
+        b.classList.add('done'); $('.od-n', b).textContent = next + 1; next++;
+        if (next === items.length) items.forEach(li => grid.appendChild(li));
+        fb.textContent = next === items.length ? '여섯 장을 모두 순서대로 놓았습니다. 빈 언덕에서 새 예배당까지 세 해가 걸렸습니다.' : msgs[1];
+      } else {
+        b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss');
+        fb.textContent = i > next ? '이 사진보다 먼저 찍은 사진이 있어요.' : '이미 지나간 때의 사진이에요.';
+      }
+    }));
+    $('.od-reset', od).addEventListener('click', reset);
+    $('.od-show', od).addEventListener('click', () => {
+      od.classList.add('revealed');
+      items.forEach(li => grid.appendChild(li));
+      $$('button', grid).forEach(b => { b.classList.add('done'); $('.od-n', b).textContent = +b.dataset.i + 1; });
+      next = items.length; fb.textContent = '날짜 순서대로 놓았습니다. 다시 섞어 풀어 보세요.';
     });
-    show();
+    shuffle();
   }
 
-  /* countdown to 2027-01-05 (KST) */
-  const dd = $('#dday');
-  if (dd) {
-    const target = new Date('2027-01-05T00:00:00+09:00').getTime();
-    const days = Math.ceil((target - Date.now()) / 86400000);
-    const sm = dd.querySelector('small');
-    dd.firstChild.nodeValue = days > 0 ? days : (days === 0 ? 'D-Day' : '80');
-    if (sm) sm.textContent = days > 0 ? '일' : (days === 0 ? '' : '주년');
-    const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '창립 80주년을 맞았습니다';
+  /* 80주년 한 줄 (한국 시간 자정 기준 날짜 차이) */
+  const an = $('#anniv');
+  if (an) {
+    const kst = d => { const t = new Date(d.getTime() + 9 * 3600e3); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); };
+    const diff = Math.round((Date.UTC(2027, 0, 5) - kst(new Date())) / 864e5);
+    an.textContent = diff > 0 ? `2027. 1. 5. 창립 80주년 · ${diff}일 앞` : (diff === 0 ? '2027. 1. 5. 오늘, 창립 80주년' : '2027. 1. 5. 창립 80주년을 지나며 남긴 기록');
   }
 })();
